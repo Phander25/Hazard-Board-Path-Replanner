@@ -10,21 +10,23 @@ normalPath = 1
 class Board:
     def __init__(self, size, walls = 0, mudPaths = 0, fireSources = 0):
         self.gameBoard = np.ones((size,size))
+        self.normalBoard = self.gameBoard
         self.size = size
         self.fires = []
 
         #generating board
         rng.seed(1)
-        for i in range(mudPaths):
-            pos = self.randPos()
-            self.gameBoard[pos[0],pos[1]] = mudPath
         for i in range(walls):
             pos = self.randPos()
             self.gameBoard[pos[0],pos[1]] = wall
+        self.normalBoard = self.gameBoard
+        for i in range(mudPaths):
+            pos = self.randPos()
+            self.gameBoard[pos[0],pos[1]] = mudPath
         for i in range(fireSources):
             pos = self.randPos(1)
             self.gameBoard[pos[0],pos[1]] = fire
-            self.fires.append(pos)
+            self.fires.append(list(pos))
         
 
     def randPos(self, rangey = 0, rangex = 0):
@@ -34,11 +36,13 @@ class Board:
     #make board take a time step
     def playBoard(self, player: Player):
         for i in range(len(self.fires)):
-            old = self.fires[i]
-            self.fires[i][0] += rng.randint(1,-1)
-            self.fires[i][1] += rng.randint(1,-1)
-            if (self.fires[i] == player.location):
-                self.fires = old
-            else:
-                self.gameBoard[self.fires[i][0],self.fires[i][1]] = fire
-                self.gameBoard[old[0],old[1]] = 1
+            old = list(self.fires[i])
+            nr = self.fires[i][0] + rng.randint(-1, 1)
+            nc = self.fires[i][1] + rng.randint(-1, 1)
+
+
+            if (0 <= nr < self.size) and (0 <= nc < self.size) and ((nr, nc) != player.location):
+                self.fires[i] = [nr,nc]
+                self.gameBoard[nr,nc] = fire
+                self.gameBoard[old[0],old[1]] = normalPath
+
