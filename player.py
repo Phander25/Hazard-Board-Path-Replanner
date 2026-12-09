@@ -19,7 +19,7 @@ class Player:
     #traces square centered on player
     def lookAround(self, board:np.ndarray):
         if self.omni:
-            self.map = board
+            self.map = board.copy()
             return
 
         for i in range(self.vision[1]):
@@ -133,13 +133,13 @@ class Player:
         match direction:
             case "up":
                 if self.location[0]-1 >= 0:
-                    self.location[0]-=1
+                    self.location = (self.location[0] - 1, self.location[1])
             case "down":
                 if self.location[0]+1 < self.size:
-                    self.location[0]+=1
+                    self.location = (self.location[0] + 1, self.location[1])
             case "right":
                 if self.location[1]+1 < self.size:
-                    self.location[1]+=1
+                    self.location = (self.location[0], self.location[1]+ 1)
             case "left":
                 if self.location[1]-1 >= 0:
-                    self.location[1]-=1
+                    self.location = (self.location[0], self.location[1]- 1)

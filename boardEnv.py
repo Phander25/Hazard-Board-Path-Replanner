@@ -8,18 +8,18 @@ mudPath = 5
 normalPath = 1
 
 class Board:
-    def __init__(self, size, walls = 0, mudPaths = 0, fireSources = 0):
+    def __init__(self, size, walls = 0, mudPaths = 0, fireSources = 0, seed = 1):
         self.gameBoard = np.ones((size,size))
         self.normalBoard = self.gameBoard
         self.size = size
         self.fires = []
 
         #generating board
-        rng.seed(1)
+        rng.seed(seed)
         for i in range(walls):
             pos = self.randPos()
             self.gameBoard[pos[0],pos[1]] = wall
-        self.normalBoard = self.gameBoard
+        self.normalBoard = self.gameBoard.copy()
         for i in range(mudPaths):
             pos = self.randPos()
             self.gameBoard[pos[0],pos[1]] = mudPath
@@ -41,7 +41,7 @@ class Board:
             nc = self.fires[i][1] + rng.randint(-1, 1)
 
 
-            if (0 <= nr < self.size) and (0 <= nc < self.size) and ((nr, nc) != player.location):
+            if (0 <= nr < self.size) and (0 <= nc < self.size) and ((nr, nc) != tuple(player.location)):
                 self.fires[i] = [nr,nc]
                 self.gameBoard[nr,nc] = fire
                 self.gameBoard[old[0],old[1]] = normalPath
