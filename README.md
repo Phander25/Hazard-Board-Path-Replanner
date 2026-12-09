@@ -14,8 +14,8 @@ Unlike static shortest-path problems the environment changes dynamically at each
 Requires **Python 3.10+** (uses `match/case` syntax) and `numpy`.
 
 ```bash
-git clone <your-repo-url>
-cd <your-repo-folder>
+git clone https://github.com/Phander25/Hazard-Board-Path-Replanner
+cd <Re-planner location>
 pip install numpy
 ```
 
