@@ -69,14 +69,13 @@ def run_benchmark(num_seeds = 50, size = 20):
     for scenario in scenarios:
         print(f"### {scenario['name']}")
         print("| Agent Configuration | Success Rate | Avg Path Cost (Wins) | Cost Ratio vs Omniscient | Avg Steps | Avg Re-plans | Avg Runtime |")
-        print("| :--- | :---: | :---: | :---: | :---: | :---: | :---: |")
 
         summary_data = {}
 
         for agent in agents:
             results = []
             for seed in range(num_seeds):
-                res = run_game(seed,size,agent["vision"],agent["omniscient"],**scenario["params"])
+                res = run_game(seed = seed,size = size,vision = agent["vision"],omniscient=agent["omniscient"],**scenario["params"])
                 results.append(res)
                 all_rows.append({"scenario": scenario["name"],"agent": agent["label"],**res})
 

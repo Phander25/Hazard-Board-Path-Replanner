@@ -42,15 +42,6 @@ while player.notTerminal:
     board.playBoard(player)
 ```
 
-## Environment & Tile Weights
-
-| Tile Type | Matrix Value | Passable? | Description |
-| :--- | :---: | :---: | :--- |
-| **Normal Path** | `1` | Yes | Standard movement cost (`+1`). |
-| **Mud Path** | `5` | Yes | High-cost terrain (`+5`); avoided unless detouring is more expensive. |
-| **Fire** | `99998` | No | Dynamic hazard that moves randomly each turn (`playBoard`). |
-| **Wall** | `99999` | No | Static impassable obstacle known to the agent at $t=0$. |
-
 ## Agent Configurations
 * **Partial Vision (`vision=1`):** Perceives a 3 by 3 window centered on its current location.
 * **Partial Vision (`vision=2`):** Perceives a 5 by 5 window centered on its current location.
